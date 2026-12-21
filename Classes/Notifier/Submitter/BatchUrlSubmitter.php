@@ -21,10 +21,8 @@ use TYPO3\CMS\Core\Http\RequestFactory;
 /**
  * Submits all URLs of one host with a single JSON POST request (chunked by the IndexNow limit).
  * Used if batch mode is enabled and a host has at least two URLs.
- *
- * Designed for extension (XCLASS or Symfony service alias): methods and properties are protected.
  */
-class BatchUrlSubmitter implements UrlSubmitterInterface
+readonly class BatchUrlSubmitter implements UrlSubmitterInterface
 {
     /**
      * In batch mode, there is a limit of 10,000 URLs per POST request.
@@ -32,10 +30,10 @@ class BatchUrlSubmitter implements UrlSubmitterInterface
     protected const MAX_URLS_EACH_REQUEST = 10000;
 
     public function __construct(
-        protected readonly RequestFactory $requestFactory,
-        protected readonly ApiKeyResolver $apiKeyResolver,
-        protected readonly ExtConf $extConf,
-        protected readonly LoggerInterface $logger,
+        protected RequestFactory $requestFactory,
+        protected ApiKeyResolver $apiKeyResolver,
+        protected ExtConf $extConf,
+        protected LoggerInterface $logger,
     ) {}
 
     public function supports(int $numberOfStacks): bool

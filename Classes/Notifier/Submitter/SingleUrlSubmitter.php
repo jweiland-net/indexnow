@@ -24,16 +24,14 @@ use TYPO3\CMS\Core\Utility\HttpUtility;
 /**
  * Submits each URL with its own GET request.
  * Used if batch mode is disabled or a host has only one URL.
- *
- * Designed for extension (XCLASS or Symfony service alias): methods and properties are protected.
  */
-class SingleUrlSubmitter implements UrlSubmitterInterface
+readonly class SingleUrlSubmitter implements UrlSubmitterInterface
 {
     public function __construct(
-        protected readonly RequestFactory $requestFactory,
-        protected readonly ApiKeyResolver $apiKeyResolver,
-        protected readonly ExtConf $extConf,
-        protected readonly LoggerInterface $logger,
+        protected RequestFactory $requestFactory,
+        protected ApiKeyResolver $apiKeyResolver,
+        protected ExtConf $extConf,
+        protected LoggerInterface $logger,
     ) {}
 
     public function supports(int $numberOfStacks): bool

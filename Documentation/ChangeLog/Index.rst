@@ -25,8 +25,8 @@ Version 1.0.0
 *   [REFACTOR] Introduce ``ApiKeyResolver`` as single source of truth for the site setting ``indexnow.apiKey``
 *   [REFACTOR] ``SearchEngineNotifier::notify()`` expects ``list<Stack>`` instead of ``\SplObjectStorage``
 *   [REFACTOR] Make value objects, events, listeners and internal services ``final``. The notifier
-    classes stay extensible (``protected``, XCLASS or service alias) and URL submitters can be added or
-    replaced via the priority of the DI tag ``indexnow.url_submitter``
+    classes stay non-final ``readonly`` classes and URL submitters can be added or replaced via the
+    priority of the DI tag ``indexnow.url_submitter``
 *   [REFACTOR] ``ExtConf`` uses the Bing endpoint as constructor default, an emptied setting falls back to it
 *   [REFACTOR] Add ``Stack::fromRaw()`` to trim raw values, ``Stack`` uses constructor property promotion
 *   [BUGFIX] Do not HTML-encode preview URLs before storing them in the stack

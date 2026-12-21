@@ -218,11 +218,6 @@ MyVendor\MyExtension\Notifier\MyUrlSubmitter:
       priority: 100
 ```
 
-The notifier classes (`SearchEngineNotifier`, `SingleUrlSubmitter`,
-`BatchUrlSubmitter`) are designed for extension: their methods and properties
-are `protected`, so you can also extend them via XCLASS or a Symfony service
-alias.
-
 ## Missing version tags
 
 I had to remove the tags `0.0.2` and `0.0.3` as these versions contain

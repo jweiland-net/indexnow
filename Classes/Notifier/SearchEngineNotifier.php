@@ -22,17 +22,15 @@ use Psr\Log\LoggerInterface;
  * The URL submitters are tagged with "indexnow.url_submitter" and ordered by the tag priority.
  * The first submitter supporting the number of URLs of a host wins. To replace a built-in
  * submitter, register your own UrlSubmitterInterface implementation with a higher priority.
- *
- * Designed for extension (XCLASS or Symfony service alias): methods and properties are protected.
  */
-class SearchEngineNotifier
+readonly class SearchEngineNotifier
 {
     /**
      * @param iterable<UrlSubmitterInterface> $urlSubmitters
      */
     public function __construct(
-        protected readonly iterable $urlSubmitters,
-        protected readonly LoggerInterface $logger,
+        protected iterable $urlSubmitters,
+        protected LoggerInterface $logger,
     ) {}
 
     /**
